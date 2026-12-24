@@ -2,8 +2,9 @@ import { AppError } from "shared";
 import bcrypt from "bcryptjs";
 
 import { createUser, findByEmail } from "../repositories/user.repo";
-import { RegisterInput } from "../schemas/auth.schema";
+import {  RegisterInput,LoginInput } from "../schemas/auth.schema";
 import { serializeUser } from "../utils/auth.utils";
+import { signJwtToken } from "../utils/jwt";
 
 export async function register(registerData: RegisterInput) {
   const userExists = await findByEmail(registerData.email);
@@ -22,4 +23,22 @@ export async function register(registerData: RegisterInput) {
   return serializeUser(user);
 }
 
+export async function login(loginData: LoginInput) {
+  const user = await findByEmail(loginData.email);
 
+  if (!user) throw new AppError(401, "Invalid email or password");
+
+  const validPass = await bcrypt.compare(
+    loginData.password,
+    user.password_hash,
+  );
+
+  if (!validPass) throw new AppError(401, "Invalid email or password");
+
+  const signInToken = signJwtToken({ userId: user.id, role: user.role });
+
+  return {
+    token: signInToken,
+    user: serializeUser(user),
+  };
+}

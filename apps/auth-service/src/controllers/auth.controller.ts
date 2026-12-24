@@ -16,3 +16,18 @@ export async function register(
     next(err);
   }
 }
+
+export async function login(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
+  try {
+    const result = await authServices.login(req.body);
+
+    successResponse(res,result);
+
+  } catch (err) {
+    next(err);
+  }
+}

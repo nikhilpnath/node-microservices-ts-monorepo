@@ -5,8 +5,13 @@ export type User = {
   name: string;
   email: string;
   password_hash: string;
-  role?: UserRole;
+  role: UserRole;
   created_at: Date;
 };
 
 export type CreateUserInput = Omit<User, "id" | "created_at">;
+
+export type JwtPayload = {
+  userId: string;
+  role: UserRole;
+};
