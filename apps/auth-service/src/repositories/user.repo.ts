@@ -21,3 +21,12 @@ export async function findByEmail(email: string): Promise<User | null> {
 
   return user.rows[0] ?? null;
 }
+
+export async function findById(userId: string): Promise<User | null> {
+  const user = await getPool().query<User>(
+    `SELECT * FROM users WHERE id = $1`,
+    [userId],
+  );
+
+  return user.rows[0] ?? null;
+}

@@ -1,8 +1,8 @@
 import { AppError } from "shared";
 import bcrypt from "bcryptjs";
 
-import { createUser, findByEmail } from "../repositories/user.repo";
-import {  RegisterInput,LoginInput } from "../schemas/auth.schema";
+import { createUser, findByEmail, findById } from "../repositories/user.repo";
+import { RegisterInput, LoginInput } from "../schemas/auth.schema";
 import { serializeUser } from "../utils/auth.utils";
 import { signJwtToken } from "../utils/jwt";
 
@@ -41,4 +41,13 @@ export async function login(loginData: LoginInput) {
     token: signInToken,
     user: serializeUser(user),
   };
+}
+
+export async function getUser(userId: string) {
+  
+  const user = await findById(userId);
+
+  if (!user) throw new AppError(404, "User not found");
+
+  return serializeUser(user);
 }
