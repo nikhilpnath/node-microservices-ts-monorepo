@@ -10,6 +10,7 @@
   ],
   "scripts": {
     "dev:auth": "npm run dev -w auth-service",
+    "dev:gateway": "npm run dev -w api-gateway",
     "migrate:auth": "npm run migrate:up -w auth-service",
     "migrate:auth:down": "npm run migrate:down -w auth-service"
   },
