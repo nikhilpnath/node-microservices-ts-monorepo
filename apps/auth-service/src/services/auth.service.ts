@@ -1,10 +1,9 @@
-import { AppError } from "shared";
 import bcrypt from "bcryptjs";
 
 import { createUser, findByEmail, findById } from "../repositories/user.repo";
 import { RegisterInput, LoginInput } from "../schemas/auth.schema";
 import { serializeUser } from "../utils/auth.utils";
-import { signJwtToken } from "../utils/jwt";
+import { AppError, signJwtToken } from "shared";
 
 export async function register(registerData: RegisterInput) {
   const userExists = await findByEmail(registerData.email);

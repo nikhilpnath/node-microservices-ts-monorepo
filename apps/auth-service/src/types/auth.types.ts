@@ -1,4 +1,4 @@
-export type UserRole = "USER" | "ADMIN";
+import type { UserRole } from "shared";
 
 export type User = {
   id: string;
@@ -10,8 +10,3 @@ export type User = {
 };
 
 export type CreateUserInput = Omit<User, "id" | "created_at">;
-
-export type JwtPayload = {
-  userId: string;
-  role: UserRole;
-};

@@ -8,6 +8,7 @@ import { rateLimit } from "express-rate-limit";
 import { createProxyMiddleware } from "http-proxy-middleware";
 
 import { errorHandler, httpLogger, logger, notFoundHandler, successResponse } from "shared";
+import { gatewayAuth } from "./middleware/auth.middleware";
 
 //root and current folder env configuration
 config({ path: resolve(process.cwd(), ".env") });
@@ -42,7 +43,7 @@ const API = "/api/v1";
 
 app.use(
   `${API}/auth`,
-
+  gatewayAuth,
   createProxyMiddleware({
     target: AUTH_SERVICE_URL,
     changeOrigin: true,
