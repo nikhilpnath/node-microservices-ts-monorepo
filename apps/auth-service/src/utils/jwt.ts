@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken";
-import { JwtPayload } from "../types/auth.types";
+import type { JwtPayload } from "../types/auth.types";
 
 
 function extractJwtSecret():string {

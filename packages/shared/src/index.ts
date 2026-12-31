@@ -15,3 +15,8 @@ export { successResponse, failureResponse } from "./response/response";
 
 //Validation
 export { validateBody } from "./validation/validateBody";
+
+//Auth
+export type { JwtPayload, UserRole } from "./auth/types";
+export { signJwtToken, verifyJwtToken } from "./auth/jwt";
+export { requireGatewaySecret } from "./auth/gateway.auth";
