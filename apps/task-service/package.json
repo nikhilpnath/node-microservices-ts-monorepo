@@ -1,0 +1,26 @@
+{
+  "name": "task-service",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "migrate:create": "node-pg-migrate create -j sql",
+    "migrate:up": "node-pg-migrate up --envPath ../../.env -t pgmigrations_tasks",
+    "migrate:down": "node-pg-migrate down --envPath ../../.env -t pgmigrations_tasks"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "shared": "^1.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "node-pg-migrate": "^9.0.1",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  }
+}

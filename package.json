@@ -10,9 +10,14 @@
   ],
   "scripts": {
     "dev:auth": "npm run dev -w auth-service",
+    "dev:task": "npm run dev -w task-service",
     "dev:gateway": "npm run dev -w api-gateway",
+
     "migrate:auth": "npm run migrate:up -w auth-service",
-    "migrate:auth:down": "npm run migrate:down -w auth-service"
+    "migrate:auth:down": "npm run migrate:down -w auth-service",
+    
+    "migrate:task": "npm run migrate:up -w task-service",
+    "migrate:task:down": "npm run migrate:down -w task-service"
   },
   "devDependencies": {
     "tsx": "^4.23.15",
